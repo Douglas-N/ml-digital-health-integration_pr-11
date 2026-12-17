@@ -1,159 +1,213 @@
-# ML-Driven Digital Health Tools for Off-Site Oncology Care Integration  
-### Using Machine Learning to Improve Scalable, Accessible, and Efficient Oncology Care in LMIC Settings
+# Machine Learning for Digital Oncology Care Integration
 
-This repository contains a machine-learning prototype demonstrating how digital health data from off-site care centers in Senegal (collected through the **med.ai** platform) can support oncology care coordination, early detection of patient deterioration, and more efficient referral workflows.
+*An exploratory risk classification prototype for decentralised healthcare settings.*
 
-The prototype aligns with broader digital health transformation efforts supported by:
+## Project Overview
 
-- **med.ai** – digital health toolkit for community and off-site care  
-- **RKI (Robert Koch Institute)** – methodological analysis and redesign support  
-- **p53-react Initiative** – implementation program where this work is embedded  
-- Planned **AWS deployment** – cloud-based inference infrastructure  
+This project investigates the methodological and technological requirements for integrating machine learning into decentralised oncology care workflows, with particular attention to resource-constrained healthcare environments.
 
-This project serves as a demonstration of how ML can support oncology care delivery in resource-limited settings.
+It explores how structured symptom reporting, treatment adherence indicators and clinical follow-up information could support risk stratification and referral prioritisation.
 
----
+The prototype combines biomedical domain knowledge, supervised machine learning and cloud architecture design.
 
-## 1. Problem Overview
+## Project Status
 
-Off-site oncology care in LMIC contexts faces significant challenges:
+This is an exploratory computational prototype based on synthetic healthcare data representing a hypothetical decentralised care setting in Senegal.
 
-- Long patient travel distances  
-- Overloaded central hospitals  
-- Limited oncology specialists  
-- Fragmented reporting from remote clinics  
-- Delayed detection of clinical deterioration  
+It does not use verified patient-level clinical records and has not undergone clinical validation. No integration with operational healthcare platforms or clinical decision-support systems has been demonstrated.
 
-Digital health platforms like **med.ai** improve data collection but currently lack automated analytics to:
+## 1. Research Motivation
 
-- Identify high-risk patients  
-- Detect deterioration early  
-- Trigger clinician alerts  
-- Improve referral workflows  
+Decentralised oncology care presents several interconnected challenges:
 
-This project demonstrates how a lightweight ML model can support these workflows.
+- Limited access to specialist healthcare services.
+- Long distances between patients and central hospitals.
+- Fragmented clinical reporting.
+- Delays in recognising patient deterioration.
+- Difficulties in coordinating referrals and longitudinal follow-up.
 
----
+These challenges motivate the investigation of computational methods for structured data analysis, risk classification and healthcare workflow coordination.
 
-## 2. Machine Learning Solution Summary
+The broader research context includes digital health approaches relevant to med.ai and oncology-related initiatives such as p53-react. References to these initiatives provide research context and do not imply formal institutional endorsement, access to proprietary clinical data or completed technological integration.
 
-A **Random Forest Classifier** predicts the probability of a patient being at **high risk of clinical deterioration**.
+## 2. Data and Feature Representation
 
-**Prediction target**  
-- 0 = Low-risk patient  
-- 1 = High-risk patient  
+The prototype uses synthetic tabular datasets designed to represent potentially relevant healthcare indicators.
 
-**Features included**  
-- Symptom severity score  
-- Days since last clinical visit  
-- Treatment adherence  
-- Side-effect severity  
-- Digital reporting activity (from med.ai logs)
+The proposed analytical features include:
 
-**Pipeline capabilities**  
-- Data preprocessing  
-- Model training and validation  
-- Feature importance visualization  
-- Inference on sample patient data  
-- AWS-ready structure for deployment  
+| Feature | Analytical relevance |
+|---|---|
+| Symptom severity | Patient-reported clinical condition |
+| Days since last clinical visit | Continuity of clinical monitoring |
+| Treatment adherence | Treatment follow-up |
+| Side-effect severity | Treatment tolerability |
+| Digital reporting activity | Engagement with remote monitoring |
 
----
+The classification target is represented as a binary variable:
 
-## 3. Repository Structure
+- 0 — Lower simulated risk
+- 1 — Higher simulated risk
 
-```
-├── README.md
-├── main.py
-├── data/
-│   └── synthetic_medai_senegal.csv
-├── requirements.txt
-└── feature_importance.png
-```
+These labels represent synthetic classification targets rather than independently established clinical outcomes.
 
----
+### Data Characterisation
 
-## 4. Methods
+| Category | Description |
+|---|---|
+| Data format | CSV |
+| Data structure | Structured tabular data |
+| Data model | Flat feature-target representation |
+| Predictor types | Numerical, ordinal and potentially binary variables |
+| Target type | Binary integer |
+| Data origin | Synthetic |
+| Analytical framework | Supervised binary classification |
 
-### Model  
-Random Forest Classifier (scikit-learn).  
-Selected due to robustness, interpretability, and suitability for small, noisy datasets.
+A relational data model integrating patients, clinical visits, symptoms, treatments and outcomes could be considered in a future implementation.
 
-### Evaluation Metrics  
-- Precision  
-- Recall  
-- F1-score  
-- Confusion matrix  
+## 3. Machine Learning Methodology
 
-### Relevance for Oncology Care  
-- Supports triage  
-- Enables earlier identification of deterioration  
-- Reduces pressure on centralized oncology hospitals  
-- Facilitates follow-up and care continuity  
+The prototype is structured around a Random Forest Classifier implemented using scikit-learn.
 
----
+Random Forest was selected as an exploratory modelling approach because it:
 
-## 5. AWS Deployment Vision
+- Captures nonlinear relationships between predictor variables.
+- Can represent interactions between features without explicitly defining them.
+- Reduces the variance associated with individual decision trees through ensemble averaging.
+- Supports feature importance analysis.
+- Provides a practical starting point for structured tabular classification problems.
 
-```
-med.ai App (Senegal)
-        │
-        ▼
-S3 Data Lake
-        │
-        ▼
-AWS Lambda Inference
-        │
-        ▼
-RandomForest ML Model
-        │
-        ▼
-API Gateway → Clinician Dashboard
-```
+The analytical workflow comprises:
 
-This architecture supports real-time inference and scalable deployment for global health applications.
+1. Data ingestion and preprocessing.
+2. Definition of predictor and target variables.
+3. Model training.
+4. Predictive performance assessment.
+5. Feature importance analysis.
+6. Illustrative inference on sample observations.
 
----
+## 4. Model Evaluation
 
-## 6. Running the Project
+The evaluation framework considers:
 
-Install dependencies:
+- Precision.
+- Recall.
+- F1-score.
+- Confusion matrix.
 
-```bash
-pip install -r requirements.txt
-```
+In a potential clinical risk-classification application, particular attention would be required to the consequences of false-negative and false-positive predictions.
 
-Run model training and evaluation:
+Recall for the higher-risk class would be relevant when investigating the ability to identify potentially vulnerable patients. Precision would help evaluate the burden associated with unnecessary alerts.
 
-```bash
-python main.py
-```
+Performance on synthetic data can demonstrate computational behaviour but cannot establish clinical predictive validity or generalisability.
 
-Outputs include:
+Feature importance should likewise be interpreted as model-dependent statistical information rather than evidence of clinical causality.
 
-- Model performance metrics (printed to console)  
-- Feature importance plot (saved as `feature_importance.png`)  
-- Example prediction for a single patient sample  
+## 5. Technology Stack
 
----
+| Technology | Purpose |
+|---|---|
+| Python | Computational implementation |
+| Pandas | Tabular data processing |
+| scikit-learn | Machine learning and model evaluation |
+| Matplotlib | Analytical visualisation |
+| CSV | Structured data exchange |
+| Git and GitHub | Version control and documentation |
+| AWS | Proposed cloud integration architecture |
 
-## 7. Future Work
+The project prioritises accessible analytical methods and a lightweight computational workflow before considering more complex modelling or deployment requirements.
 
-- Integration with real med.ai datasets  
-- Time-series models for symptom trajectory forecasting  
-- Survival analysis models (CoxPH, Weibull)  
-- Explainability via SHAP  
-- AWS Sagemaker training pipelines  
-- Model monitoring and retraining  
-- Integration with digital triage tools for LMIC oncology programs  
+## 6. Repository Structure
 
----
+    .
+    ├── README.md
+    ├── main.py
+    ├── requirements.txt
+    ├── synthetic_medai_senegal.csv
+    ├── synthetic_medic_senegal.csv
+    └── LICENSE
 
-## License  
-MIT License
+## 7. Running the Prototype
 
----
+Create an isolated Python environment and install the dependencies:
 
-## Author  
-**Douglas Norberto**  
-Digital Health • Data Science • Oncology Analytics  
-Berlin, Germany  
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+
+Execute the analytical script:
+
+    python main.py
+
+The intended outputs include classification metrics, feature importance visualisation and illustrative predictions.
+
+## 8. Proposed Cloud Architecture
+
+A potential AWS-based architecture was considered for future integration with digital healthcare workflows.
+
+    Digital Health Platform
+            |
+            v
+    Amazon S3 — Data Storage
+            |
+            v
+    Data Processing and Validation
+            |
+            v
+    Machine Learning Inference
+            |
+            v
+    API Gateway — Application Integration
+            |
+            v
+    Clinician-facing Interface
+
+Potential inference services include AWS Lambda or Amazon SageMaker, depending on model size, latency requirements and operational constraints.
+
+This architecture remains conceptual and has not been deployed or validated in a production environment.
+
+Any future healthcare implementation would require appropriate privacy controls, authentication, encryption, access management, audit logging and compliance assessment.
+
+## 9. Methodological Limitations
+
+- Synthetic data cannot adequately reproduce the complexity of real clinical populations.
+- Simulated target labels may encode artificial relationships between predictors and outcomes.
+- Model performance may therefore overestimate performance on independent clinical data.
+- Feature importance does not establish causal relationships.
+- Predicted class probabilities would require calibration before interpretation as clinical risk.
+- External validation, subgroup assessment and uncertainty analysis remain necessary.
+- Clinical usefulness and patient safety have not been established.
+
+The prototype is intended for research and technical exploration, not medical decision-making.
+
+## 10. Future Research Directions
+
+- Integration with appropriately authorised and documented clinical datasets.
+- Longitudinal analysis of symptom trajectories.
+- Comparison with logistic regression and other interpretable baseline models.
+- Probability calibration and uncertainty quantification.
+- Survival analysis using Cox proportional hazards and parametric survival models.
+- Model explainability using SHAP and permutation importance.
+- External validation and subgroup performance assessment.
+- Reproducible cloud-based training and inference workflows.
+- Model monitoring, data drift assessment and retraining strategies.
+
+## Development and Analytical Approach
+
+The project draws on my background in biochemistry, biomedical research, quantitative data analysis and cloud engineering.
+
+Its methodological focus is the translation of biomedical research questions into structured computational problems, the evaluation of appropriate analytical methods and the investigation of potential technological integration pathways.
+
+Particular attention is given to the distinction between computational feasibility, statistical model performance and clinically validated evidence.
+
+## Author
+
+**Douglas Norberto, PhD**
+
+Biomedical Research | Applied Data Analytics | Machine Learning | Cloud Engineering
+
+Berlin, Germany
+
+## License
+
+MIT License.
