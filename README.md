@@ -200,6 +200,19 @@ Its methodological focus is the translation of biomedical research questions int
 
 Particular attention is given to the distinction between computational feasibility, statistical model performance and clinically validated evidence.
 
+___
+
+## Critical Assessment of Model Complexity
+
+Inspection of the synthetic dataset suggests that the classification target follows a deterministic symptom-severity threshold. This introduces circularity between the predictor variables and the simulated outcome.
+
+To investigate whether ensemble learning is justified, the analytical workflow compares a Random Forest classifier with a single-split decision tree.
+
+This comparison illustrates the importance of baseline selection, model parsimony and critical assessment of target construction.
+
+High classification performance on this dataset should therefore be interpreted as the ability to reproduce a synthetic decision rule rather than evidence of clinical predictive validity.
+
+
 ## Author
 
 **Douglas Norberto, PhD**
